@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Abhay C. Haridas</title>
+<meta name="description" content="Abhay C. Haridas, Sr Data Analyst in emergency preparedness. Metrics, machine learning and automation for decisions that matter.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Abhay C. Haridas">
+<meta property="og:description" content="I build the data tools that help get the lights back on.">
+<meta property="og:url" content="https://abhayharidas.com/">
+<meta property="og:image" content="https://abhayharidas.com/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ffd52e'/%3E%3Cpath d='M18 3L7 18h7l-2 11 12-16h-7z' fill='%2310233b'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;900&display=swap">
+<style>
+/* Palette: sky blue, lineworker's safety yellow, bucket-truck orange. Overpass descends from US road-sign lettering. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1d33);--ink:light-dark(#10233b,#eef5fb);--soft:light-dark(#41546b,#b4c6da);--line:light-dark(#10233b,#5d7697);
+--sky:light-dark(#86cff5,#17305a);--sky2:light-dark(#fff1bd,#5a6c9c);--cloud:light-dark(#5b7288,#0c1a31);--cloud2:light-dark(#7a91a6,#1e3557);
+--yel:#ffd52e;--org:#ff5a2e;--dark:#10233b;--link:light-dark(#b93208,#ffb199)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Overpass,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}ul{list-style:none}
+h1,h2,h3{font-weight:900;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(32px,4.6vw,50px)}h3{font-size:clamp(23px,2.6vw,30px);line-height:1.12}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:2px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:4px solid var(--org);outline-offset:3px}
+.band{padding:clamp(52px,7vw,96px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:6px 20px;border:2px solid var(--dark);border-radius:6px;background:var(--dark);color:#fff;font-weight:700;text-decoration:none}
+.btn.alt{background:#fff;color:var(--dark)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;overflow:hidden;background:linear-gradient(var(--sky),var(--sky2) 88%)}
+nav{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:0 26px;align-items:center;padding:14px max(5vw,16px);max-width:1376px;margin:auto}
+nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:none}nav a:hover{text-decoration:underline}
+nav a:first-child{font-weight:900;font-size:20px;margin-right:auto}
+.top{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px 56px;align-items:center;padding:clamp(20px,3vw,44px) max(5vw,16px) 26px;max-width:1376px;margin:auto}
+h1{font-size:clamp(36px,5vw,62px)}
+.top>div>p{margin:18px 0 24px;font-size:19px;max-width:35em}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.storm{position:absolute;top:0;right:-8%;width:min(860px,64%);z-index:1;transition:transform 1.2s,opacity 1.2s;pointer-events:none}
+.board{background:#fff;color:var(--dark);border-radius:8px;padding:22px 24px;box-shadow:8px 8px 0 var(--dark)}
+.board h2{font-size:clamp(23px,2.4vw,29px)}.board p{margin-top:8px;font-size:16px}
+.nums{display:flex;gap:28px;margin-top:14px;font-size:15px}.nums b{display:block;font-size:34px;line-height:1.1;font-weight:900;font-variant-numeric:tabular-nums}
+.bars{margin:12px 0 4px;font-size:15px}.bars li{margin-top:7px}.bars i{display:block;height:15px;background:var(--dark);border-radius:2px}.bars .me i{background:var(--org)}
+.bars span{display:flex;justify-content:space-between;gap:10px}
+.board button{margin-top:12px}[hidden]{display:none!important}
+.town{position:relative;z-index:2;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.job{position:relative;display:block;padding:0;border:0;background:none;text-align:center}
+.job svg{display:block;width:100%;overflow:visible}
+.job .w{fill:light-dark(#2d4058,#0a1526);transition:fill .3s .75s}.job.on .w{fill:#ffe066}
+.job .x{fill:var(--org);transition:opacity .2s .75s}.job.on .x{opacity:0}
+.job:not(.on):hover .hit{fill:rgb(255 255 255/.28)}
+.job:focus-visible{outline-offset:-6px}
+.job>span{display:block;min-height:88px;padding:10px 4px 14px;background:var(--dark);color:#fff;font-size:14px;line-height:1.35}
+.job strong{display:block;font-size:clamp(14px,1.5vw,18px);line-height:1.25}
+.job.on>span{background:var(--yel);color:var(--dark)}.job.on{cursor:default}
+.truck{position:absolute;z-index:3;width:80px;left:-90px;pointer-events:none;transition:left .75s ease-in-out,top .75s ease-in-out}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}.storm{top:auto;bottom:34%;width:110%}}
+@media(max-width:760px){.town{grid-template-columns:repeat(3,minmax(0,1fr))}nav{gap:0 18px}nav a:first-child{width:100%}}
+</style>
+<header class="hero" id="top">
+<svg class="storm" id="storm" viewBox="0 0 980 420" aria-hidden="true">
+<g stroke="var(--cloud2)" stroke-width="4" stroke-linecap="round" opacity=".7"><path d="M250 250l-26 74M340 262l-34 96M440 258l-24 70M540 268l-36 104M640 256l-26 76M740 266l-34 98M840 250l-24 70"/></g>
+<path fill="var(--cloud2)" d="M150 215c-60 0-72-76-12-88 4-64 92-86 128-38 34-58 138-56 160 6 44-40 120-22 128 34 62-6 74 86 6 86z"/>
+<path fill="var(--cloud)" d="M330 262c-72 0-84-92-14-106 0-78 108-104 150-46 36-72 164-72 190 4 50-52 146-24 154 44 40-32 166-20 166 40v64z"/>
+</svg>
+<nav aria-label="Main"><a href="#top">Abhay C. Haridas</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#research">Research</a><a href="#contact">Contact</a></nav>
+<div class="top">
+<div><h1>I build the data tools that help get the lights back on.</h1>
+<p>I'm a Sr Data Analyst in Emergency Preparedness at ComEd, in the Chicago area. I design metrics, build machine learning and automation, and turn messy field data into decisions people can act on.</p>
+<div class="acts"><a class="btn" href="#work">See my work</a><a class="btn alt resume" href="Abhay_Haridas_Resume.pdf" download>Download resume</a></div></div>
+<section class="board" aria-labelledby="gt">
+<div id="play"><h2 id="gt">The storm just passed. Where does your crew go first?</h2>
+<p>You have one crew and six outages. Tap a building to send the truck, and keep total time without power as low as you can.</p></div>
+<div id="done" hidden><h2 id="verdict"></h2><ul class="bars" id="bars"></ul><p>Best is to rank each job by customers restored per hour of repair. Choosing the right measure changes the decision, and that is the part of my job I enjoy most.</p></div>
+<div class="nums" aria-live="polite"><div><b id="hrs">0</b>hours elapsed</div><div><b id="out"></b>customers still out</div></div>
+<button class="btn alt" id="again" hidden>Play again</button>
+</section>
+</div>
+<div class="town" id="town"></div>
+</header>
+
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 34px}
+.filters button{min-height:44px;padding:4px 17px;border:2px solid var(--line);background:none;border-radius:6px;font-weight:700}
+.filters button[aria-pressed=true]{background:var(--yel);color:var(--dark);border-color:var(--dark)}
+.proj{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px 56px;padding:30px 0;border-top:3px solid var(--line)}
+.proj h3+p{margin-top:8px;color:var(--soft)}
+.proj .use{margin-top:12px;font-size:15px;color:var(--soft)}
+.lead{font-size:19px;font-weight:600;margin-bottom:8px}
+@media(max-width:760px){.proj{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main>
+<section class="band" id="work"><div class="in">
+<h2>Selected work</h2>
+<div class="filters" id="filters" role="group" aria-label="Filter work by skill"></div>
+<div id="projects" aria-live="polite"></div>
+</div></section>
+
+<style>
+.exp{background:var(--yel);color:var(--dark)}
+.exp ol{list-style:none;margin:34px 0 0;padding:0}
+.exp li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:8px 48px;padding:20px 0;border-top:2px solid var(--dark)}
+.exp li p{max-width:62ch}.exp time{display:block;font-weight:600}
+.track{height:16px;margin-bottom:10px;background:rgb(16 35 59/.13)}.track i{display:block;height:100%;background:var(--dark)}.exp li:first-child .track i{background:#d93a10}
+.yrs{display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin:26px 0 -26px;padding-left:calc(33.33% + 32px)}
+@media(max-width:760px){.exp li{grid-template-columns:minmax(0,1fr)}.yrs{padding-left:0}}
+</style>
+<section class="band exp" id="experience"><div class="in">
+<h2>Ten years, from inventory systems to the power grid</h2>
+<div class="yrs" aria-hidden="true"><span>2016</span><span>Mid 2021</span><span>Now</span></div>
+<ol id="jobs"></ol>
+</div></section>
+
+<style>
+.res{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px 72px}
+.pub{margin-top:28px}.pub li{padding:20px 0;border-top:3px solid var(--line)}.pub h3{font-size:22px}.pub p{margin-top:7px;color:var(--soft)}.pub a{color:var(--link);font-weight:700}
+.win{background:var(--org);color:var(--dark);padding:30px;border-radius:8px}.win b{display:block;font-size:clamp(46px,6vw,76px);line-height:1;font-weight:900;letter-spacing:-.03em}.win p{font-size:19px;font-weight:600;margin-top:8px}
+dl{margin-top:34px}dt{font-weight:900;font-size:19px;margin-top:20px}dd{color:var(--soft)}
+@media(max-width:860px){.res{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="research"><div class="in res">
+<div><h2>Research and talks</h2>
+<ul class="pub">
+<li><h3>How Many Megawatts is Faster Storm Restoration Worth?</h3><p>Accepted talk with Sushmitha Ramakrishnan. AESP Annual Conference, Nashville, February 8 to 11, 2027.</p></li>
+<li><h3>Agentic AI for Smart Grids: A Human-in-the-Loop Multi-Agent System for Demand Response Optimization</h3><p>With Sushmitha Ramakrishnan. Published in the proceedings of the CIGRE US National Committee Grid of the Future Symposium, 2026. I was corresponding and presenting author.</p></li>
+<li><h3>Online Portfolio Management: A Survey of Data-Driven Approaches</h3><p>Mishra, Haridas, Khunduru, Chundru, Mahbub and Ramljak. INFORMS-CSS 2022, Springer. <a href="https://doi.org/10.1007/978-3-031-15644-1_27">Read the chapter</a></p></li>
+</ul></div>
+<div><div class="win"><b>1st place</b><p>Nittany AI Challenge, Penn State, 2022</p></div>
+<dl><dt>Master of Professional Studies, Data Analytics</dt><dd>Pennsylvania State University, GPA 3.94</dd>
+<dt>BE, Electronics and Communication</dt><dd>Bangalore Institute of Technology</dd>
+<dt>Languages and data</dt><dd>Python, SQL, Spark, Hadoop, Postgres, Microsoft Fabric</dd>
+<dt>Modeling</dt><dd>Causal inference, regression, forecasting, clustering, NLP, scikit-learn, TensorFlow, PyTorch</dd>
+<dt>Cloud and automation</dt><dd>AWS SageMaker, Azure, Power Automate, Power Apps, Power BI, Tableau, LangChain</dd></dl></div>
+</div></section>
+</main>
+
+<style>
+.con{background:linear-gradient(var(--sky),var(--sky2))}.con .in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px 72px;align-items:end}
+.con p{margin:16px 0 22px;font-size:19px;max-width:34em}.mail{display:block;font-size:clamp(20px,3.3vw,38px);font-weight:900;overflow-wrap:anywhere;margin-bottom:20px;line-height:1.2}
+.off h3{font-size:22px}.off p{margin:8px 0 0;font-size:17px}
+footer{background:var(--dark);color:#d5e2ee;font-size:15px;padding:22px max(5vw,16px)}
+@media(max-width:860px){.con .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band con" id="contact"><div class="in">
+<div><h2>Have a messy problem with real stakes?</h2><p>I'd like to hear about it. Email is the quickest way to reach me.</p>
+<a class="mail" href="mailto:abhayharidasjobs@gmail.com">abhayharidasjobs@gmail.com</a>
+<div class="acts"><button class="btn" id="copy">Copy email address</button><a class="btn alt" href="https://www.linkedin.com/in/abhayharidas">View LinkedIn</a><a class="btn alt resume" href="Abhay_Haridas_Resume.pdf" download>Download resume</a></div></div>
+<div class="off"><h3>Off the clock</h3><p>I sim race on a direct drive wheel and I'm teaching myself piano, with the goal of composing my own pieces.</p></div>
+</div></section>
+<footer><div class="in">© 2026 Abhay C. Haridas. Work is described in general terms, and the dispatch game uses made-up numbers. Views are my own.</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id), fmt=n=>n.toLocaleString('en-US');
+
+/* ---------- Dispatch game ---------- */
+// Windows are drawn as grids: [x, y, columns, rows, stepX, stepY, width, height]
+const wins=(x,y,c,r,dx,dy,w=11,h=13)=>Array.from({length:c*r},(_,i)=>`<rect class="w" x="${x+i%c*dx}" y="${y+Math.floor(i/c)*dy}" width="${w}" height="${h}"/>`).join('');
+const house=(x,wall,roof)=>`<path fill="${wall}" d="M${x} 118h46v50h-46z"/><path fill="${roof}" d="M${x-6} 120l29-30 29 30z"/><path fill="#10233b" d="M${x+19} 146h10v22h-10z"/>${wins(x+5,127,2,1,25,0)}`;
+const sites=[
+ {name:'Cottages',customers:120,hours:1,art:house(48,'#fff','#ff5a2e')+house(112,'#ffd52e','#10233b')},
+ {name:'Tower',customers:600,hours:8,art:`<path fill="#fff" d="M72 14h72v154H72z"/><path fill="#c9dbe8" d="M122 14h22v154h-22z"/><path fill="#ff5a2e" d="M66 8h84v9H66z"/>${wins(80,26,4,7,15,18,9,11)}<path fill="#10233b" d="M100 152h16v16h-16z"/>`},
+ {name:'Farm',customers:20,hours:2,art:`<path fill="#d6401a" d="M54 112l12-22 28-14 28 14 12 22v56H54z"/><path fill="#fff" d="M80 130h28v38H80z"/><path stroke="#d6401a" stroke-width="3" d="M80 130l28 38M108 130l-28 38"/>${wins(87,97,1,1,0,0,14,14)}<path fill="#eef3f7" d="M146 168V98a15 15 0 0130 0v70z"/><path fill="#b9ccda" d="M164 168V85a15 15 0 0112 13v70z"/>`},
+ {name:'Townhouses',customers:300,hours:2,art:['#ff5a2e','#fff','#ffd52e'].map((c,i)=>`<path fill="${c}" d="M${46+i*42} 92l21-20 21 20v76h-42z"/>${wins(53+i*42,98,2,2,17,22)}<path fill="#10233b" d="M${62+i*42} 146h11v22h-11z"/>`).join('')},
+ {name:'Mill',customers:50,hours:1,art:`<path fill="#7d95aa" d="M150 50h16v118h-16z"/><path fill="#ff5a2e" d="M150 58h16v9h-16z"/><path fill="#eef3f7" d="M46 112l32-20v20l32-20v20l32-20v76H46z"/>${wins(56,122,5,1,17,0,11,16)}<path fill="#10233b" d="M82 148h26v20H82z"/>`},
+ {name:'Main Street',customers:240,hours:3,art:`<path fill="#ffd52e" d="M42 84h50v84H42z"/><path fill="#fff" d="M92 70h48v98H92z"/><path fill="#ff5a2e" d="M140 92h46v76h-46z"/>${wins(50,94,2,1,20,0)}${wins(100,82,2,2,20,20)}${wins(148,101,2,1,18,0)}<path fill="#10233b" d="M42 122h50v8H42zM92 122h48v8H92zM140 122h46v8h-46z"/>${wins(48,136,1,1,0,0,38,24)}${wins(98,136,1,1,0,0,36,24)}${wins(146,136,1,1,0,0,34,24)}`}
+];
+const pole=`<path fill="#5a3b28" d="M15 26h7v142h-7zM2 38h33v5H2z"/><g fill="none" stroke="#10233b" stroke-width="1.6"><path d="M5 37q100 26 200 0M32 37q100 26 200 0"/></g>`;
+const spark=`<g class="x"><path d="M20 50l6-19 5 11 14-13-5 17 15 1-14 9 9 14-16-6-5 15-6-14-15 6 8-13-14-6z" transform="translate(-2 -6)"/></g>`;
+const town=$('town');
+town.innerHTML=sites.map((s,i)=>`<button class="job" id="job-${i}" data-i="${i}"><svg viewBox="0 0 200 190" aria-hidden="true"><path class="hit" fill="transparent" d="M0 0h200v168H0z"/><path fill="light-dark(#e2b23f,#2f4a5c)" d="M0 160h201v12H0z"/><path fill="light-dark(#46586c,#22334b)" d="M0 168h201v23H0z"/><path stroke="#fff" stroke-width="2" stroke-dasharray="14 11" d="M4 181h196"/>${pole}${s.art}${spark}</svg><span><strong>${s.name}</strong><em style="font-style:normal"></em></span></button>`).join('')
++`<svg class="truck" id="truck" viewBox="0 0 100 60" aria-hidden="true"><path fill="none" stroke="#10233b" stroke-width="5" d="M30 28L54 10 80 8"/><path fill="#fff" stroke="#10233b" stroke-width="2" d="M76 1h15v15H76z"/><path fill="#ff5a2e" d="M4 26h60v24H4zM66 22h17l13 15v13H66z"/><path fill="#cdeaf9" d="M72 27h9l8 10H72z"/><path fill="#ffd52e" d="M4 38h60v5H4z"/><g fill="#10233b"><circle cx="22" cy="50" r="9"/><circle cx="80" cy="50" r="9"/></g><g fill="#fff"><circle cx="22" cy="50" r="3.5"/><circle cx="80" cy="50" r="3.5"/></g></svg>`;
+
+// Customer-hours without power: each site waits until its own repair is finished.
+const cost=order=>{let t=0;return order.reduce((sum,i)=>{t+=sites[i].hours;return sum+sites[i].customers*t},0)};
+const ranked=score=>sites.map((_,i)=>i).sort((a,b)=>score(sites[b])-score(sites[a]));
+const best=cost(ranked(s=>s.customers/s.hours)), biggest=cost(ranked(s=>s.customers));
+const total=sites.reduce((n,s)=>n+s.customers,0);
+let order=[];
+
+const parkTruck=()=>{
+ const t=$('truck');
+ if(!order.length){t.style.left='-90px';t.style.top='0px';return}
+ const job=$('job-'+order.at(-1)), pic=job.querySelector('svg').getBoundingClientRect(), w=Math.min(96,pic.width*.46);
+ t.style.width=w+'px';t.style.left=job.offsetLeft+pic.width*.36+'px';t.style.top=job.offsetTop+pic.height*.985-w*.6+'px';
+};
+const render=()=>{
+ const finished=order.length===sites.length;
+ sites.forEach((s,i)=>{
+  const at=order.indexOf(i), job=$('job-'+i);
+  job.classList.toggle('on',at>=0);job.setAttribute('aria-disabled',at>=0);
+  job.querySelector('em').innerHTML=at<0?`${s.customers} customers<br>${s.hours} hr repair`:`Restored<br>stop ${at+1} of 6`;
+ });
+ $('hrs').textContent=order.reduce((n,i)=>n+sites[i].hours,0);
+ $('out').textContent=fmt(total-order.reduce((n,i)=>n+sites[i].customers,0));
+ const p=order.length/sites.length;
+ $('storm').style.transform=`translateX(${p*45}%)`;$('storm').style.opacity=1-p*.9;
+ $('play').hidden=finished;$('done').hidden=$('again').hidden=!finished;
+ if(finished){
+  const mine=cost(order), rows=[['Your order',mine,'me'],['Biggest outage first',biggest,''],['Best possible',best,'']], max=Math.max(...rows.map(r=>r[1]));
+  $('verdict').textContent=mine===best?'Perfect. No order beats yours.':`Everyone is back on. You were ${Math.max(1,Math.round((mine/best-1)*100))}% off the best order.`;
+  $('bars').innerHTML=rows.map(([n,v,c])=>`<li class="${c}"><span>${n}<b>${fmt(v)} customer-hours</b></span><i style="width:${v/max*100}%"></i></li>`).join('');
+ }
+ parkTruck();
+};
+town.addEventListener('click',e=>{const b=e.target.closest('.job');if(!b)return;const i=+b.dataset.i;if(!order.includes(i)){order.push(i);render()}});
+$('again').addEventListener('click',()=>{order=[];render();$('job-0').focus({preventScroll:true})});
+const townSize=new ResizeObserver(parkTruck);townSize.observe(town);
+render();
+
+/* ---------- Selected work ---------- */
+const skills=['Metrics and analysis','Machine learning','AI and language models','Automation'];
+const projects=[
+ {t:'Measuring storm crews fairly',w:'ComEd, 2025 to now',tags:[0,3],l:'After a storm, "who did well?" is harder to answer than it sounds.',d:'I designed crew productivity metrics for grid restoration and the rules for when a comparison is valid. A Python and SQL pipeline joins roster, dispatch and shift records into one dataset per event, then breaks each response into phases to show where time goes. Leaders use it to weigh fleet size and hiring options.',u:'Python, SQL, metric design'},
+ {t:'A storm report that drafts itself',w:'ComEd, 2026',tags:[3],l:'During a storm, a manager\'s attention is the scarcest thing in the room.',d:'I\'m building an automation that assembles the executive status report from live dashboards and structured staff inputs, so the person who used to write it can work on the response.',u:'Python, SharePoint, Power Automate'},
+ {t:'Putting people in charge of grid agents',w:'Conference paper, 2026',tags:[2],l:'How much should software decide on its own when the grid is under stress?',d:'I co-wrote a paper on a multi-agent design for demand response in which people review and approve what the agents propose. I presented it at the CIGRE Grid of the Future Symposium.',u:'Multi-agent systems, human review, demand response'},
+ {t:'Knowing who needs a reminder call',w:'Baltimore Gas and Electric, 2023 to 2025',tags:[1,0],l:'Who actually needs a call, and when?',d:'I built real-time Python pipelines to analyze customer payment behavior, which improved the reminder-call strategy and cut call costs.',u:'Python, Spark, Hadoop, SQL'},
+ {t:'Language tools that know when to ask a person',w:'Baltimore Gas and Electric, 2023 to 2025',tags:[2],l:'A confident wrong answer is worse than no answer.',d:'I built question answering and summarization tools for customer representatives. To keep answers dependable, our team cleaned up the source data, flagged safety concerns, added a clear disclaimer and gave users a route to a human expert.',u:'Python, LangChain, AI safety'},
+ {t:'Recommendations from behavior and text',w:'IGNTD, 2022 to 2023',tags:[1],l:'People show you what they want in more than one way.',d:'I built a recommender engine that combines collaborative and content-based filtering with language features, and led four interns on AI and machine learning research.',u:'Python, Postgres, NLP'},
+ {t:'Forecasting for 70+ retail outlets',w:'IRCA, 2017 to 2021',tags:[1,0,3],l:'Reordering by gut feel stops working at scale.',d:'I built demand forecasts for oil and gas clients and designed an automated inventory planning algorithm that shortened order turnaround.',u:'Forecasting, root cause analysis'},
+ {t:'Screening for eye disease',w:'Deep learning project',tags:[1],l:'Can a model help spot disease in an eye image?',d:'I built a deep learning classifier for diabetic retinopathy, cataract and glaucoma from end to end in the cloud.',u:'Python, AWS SageMaker'}
+];
+let pick=-1;
+$('filters').innerHTML=['Everything',...skills].map((s,i)=>`<button id="skill-${i}" data-s="${i-1}">${s}</button>`).join('');
+$('projects').innerHTML=projects.map((p,i)=>`<article class="proj" id="proj-${i}"><div><h3>${p.t}</h3><p>${p.w}</p></div><div><p class="lead">${p.l}</p><p>${p.d}</p><p class="use">${p.u}</p></div></article>`).join('');
+const filter=()=>{projects.forEach((p,i)=>$('proj-'+i).hidden=pick>=0&&!p.tags.includes(pick));document.querySelectorAll('#filters button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===pick))};
+$('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pick=+b.dataset.s;filter()}});
+filter();
+
+/* ---------- Experience: start and end are decimal years ---------- */
+const jobs=[
+ ['Sr Data Analyst, Emergency Preparedness','ComEd (Exelon)','Nov 2025 to now',2025.83,2027,'Metrics, analysis and automation for storm response.'],
+ ['Data Scientist','Baltimore Gas and Electric (Exelon)','Aug 2023 to Nov 2025',2023.58,2025.83,'Customer behavior pipelines and language tools for service teams.'],
+ ['Machine Learning Engineer','IGNTD','Jun 2022 to Jul 2023',2022.42,2023.58,'Recommender systems, behavioral features and research leadership.'],
+ ['Data Science Research Assistant','Penn State Great Valley','Sep 2021 to Dec 2022',2021.67,2023,'Statistical and machine learning models on complex research data.'],
+ ['Data Analyst','IRCA, Bengaluru','Apr 2017 to Jul 2021',2017.25,2021.58,'Demand forecasting and inventory planning.'],
+ ['Software Engineer','IRCA, Bengaluru','Jul 2016 to Apr 2017',2016.5,2017.25,'Backend logic, testing and defect resolution for the planning system.']
+];
+$('jobs').innerHTML=jobs.map(([r,o,d,a,b,x])=>`<li><div><h3>${r}</h3><p>${o}</p></div><div><div class="track"><i style="margin-left:${(a-2016)/11*100}%;width:${(b-a)/11*100}%"></i></div><time>${d}</time><p>${x}</p></div></li>`).join('');
+
+/* ---------- Resume: plain link on the live site; the claude.ai preview needs its own save call ---------- */
+if(window.claude?.use)window.claude.use('downloads').then(saver=>{
+ if(!saver)return;
+ document.querySelectorAll('.resume').forEach(link=>link.addEventListener('click',async e=>{
+  e.preventDefault();
+  try{const file=await fetch(link.getAttribute('href'));if(!file.ok)throw new Error(file.status);await saver.save({filename:'Abhay_Haridas_Resume.pdf',data:await file.blob()})}
+  catch(err){console.warn('Resume was not saved',err)}
+ }));
+});
+
+/* ---------- Contact ---------- */
+$('copy').addEventListener('click',async e=>{
+ const b=e.currentTarget;
+ try{await navigator.clipboard.writeText('abhayharidasjobs@gmail.com');b.textContent='Email address copied'}
+ catch{b.textContent='Select the address above to copy'}
+ setTimeout(()=>b.textContent='Copy email address',2500);
+});
+}
+</script>
+</body>
+</html>
